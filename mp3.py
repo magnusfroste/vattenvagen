@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mp3.py – röstfiler till Separationslabbet. Röst: omni (Shipholm). Kör: python3 mp3.py"""
+"""mp3.py – röstfiler till Vattenvägen. Röst: omni (Shipholm). Kör: python3 mp3.py"""
 import hashlib, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, "/opt/data/projects/skolappar-next/notkollen")

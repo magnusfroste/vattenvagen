@@ -1,36 +1,38 @@
 #!/usr/bin/env python3
-"""Ikoner för Separationslabbet: en tratt med sand i och en droppe under, på mörkgrön botten."""
+"""Ikoner för Vattenvägen: en droppe med en våg under, på mörkblå botten."""
 import os
 from PIL import Image, ImageDraw
 
-GRON = (47, 107, 79)
+BLA = (46, 110, 142)
 PAPER = (251, 247, 239)
-SAND = (201, 168, 106)
-VATTEN = (127, 182, 207)
+LJUS = (191, 224, 238)
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(HERE, "public")
 
 
 def draw(size, maskable=False):
     S = size * 4
-    im = Image.new("RGB", (S, S), GRON)
+    im = Image.new("RGB", (S, S), BLA)
     d = ImageDraw.Draw(im)
-    # tratt: triangel med rör
-    m = int(S * 0.16) if maskable else int(S * 0.12)
-    topp = int(S * 0.26)
-    d.polygon([(m, topp), (S - m, topp), (S // 2 + int(S * 0.07), int(S * 0.58)),
-               (S // 2 - int(S * 0.07), int(S * 0.58))], fill=PAPER)
-    d.rectangle([S // 2 - int(S * 0.055), int(S * 0.58), S // 2 + int(S * 0.055), int(S * 0.70)], fill=PAPER)
-    # sand i tratten
-    d.polygon([(m + int(S * 0.06), topp + int(S * 0.035)), (S - m - int(S * 0.06), topp + int(S * 0.035)),
-               (S // 2 + int(S * 0.045), int(S * 0.40)), (S // 2 - int(S * 0.045), int(S * 0.40))], fill=SAND)
-    # droppe under röret
-    dx, dy, r = S // 2, int(S * 0.80), int(S * 0.055)
-    d.ellipse([dx - r, dy - r, dx + r, dy + r], fill=VATTEN)
-    d.polygon([(dx - r, dy), (dx, dy - int(r * 2.2)), (dx + r, dy)], fill=VATTEN)
-    if not maskable:
-        rq = int(S * 0.035)
-        d.ellipse([S * .82 - rq, S * .18 - rq, S * .82 + rq, S * .18 + rq], fill=PAPER)
+    cx = S // 2
+    top = int(S * (0.15 if maskable else 0.12))
+    r = int(S * 0.175)
+    cy = top + int(r * 2.0)
+    # droppe: cirkel + spets upptill
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=PAPER)
+    d.polygon([(cx - int(r * 0.92), cy - int(r * 0.36)), (cx, top), (cx + int(r * 0.92), cy - int(r * 0.36))], fill=PAPER)
+    # ljus inuti droppen
+    lr = int(r * 0.28)
+    lx, ly = cx - int(r * 0.32), cy - int(r * 0.18)
+    d.ellipse([lx - lr, ly - lr, lx + lr, ly + lr], fill=LJUS)
+    # våg under droppen
+    wy = int(S * 0.78)
+    for i in range(2):
+        yy = wy + i * int(S * 0.085)
+        pts = []
+        for x in range(int(S * 0.20), int(S * 0.81), 4):
+            pts.append((x, yy + (int(S * 0.024) if ((x - int(S * 0.20)) // 16) % 2 == 0 else -int(S * 0.024))))
+        d.line(pts, fill=LJUS, width=max(4, int(S * 0.022)))
     return im.resize((size, size), Image.LANCZOS)
 
 

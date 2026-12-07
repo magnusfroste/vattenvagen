@@ -1,4 +1,4 @@
-/* verify.cjs – kontrollerar Separationslabbets faktaunderlag, svarslogik och rösttäckning.
+/* verify.cjs – kontrollerar Vattenvägens faktaunderlag, svarslogik och rösttäckning.
    Kör: node verify.cjs */
 const fs = require('fs');
 const path = require('path');
@@ -8,21 +8,21 @@ const fel = [];
 
 /* handskrivet facit, oberoende av data.js: det rätta svaret först i varje rad */
 const FACIT = [
-  ['Filtrering', 'Destillation', 'Magnet'],
-  ['Magnet', 'Siktning', 'Filtrering'],
-  ['Siktning', 'Destillation', 'Fällning'],
-  ['Indunstning', 'Filtrering', 'Magnet'],
-  ['Dekantering', 'Filtrering', 'Fällning'],
-  ['Den stannar i filtret', 'Den löses upp', 'Den blir vatten'],
-  ['Det blir ånga och kondenserar igen', 'Det fryser till is', 'Det blir salt'],
-  ['Järn dras till magneten, sand gör det inte', 'Sanden är magnetisk', 'Magneten löser upp järnet'],
-  ['Salt', 'Vatten', 'Sand'],
-  ['Så att bottensatsen inte rörs upp', 'Så att vattnet fryser', 'Så att glaset blir varmt'],
-  ['En vit fällning', 'Ingenting alls', 'En gul låga'],
-  ['Den gör kalkvatten grumligt', 'Den brinner med låga', 'Den blir blå i lackmus'],
-  ['Kromatografi', 'Filtrering', 'Destillation'],
-  ['Hur surt eller basiskt något är', 'Hur varmt något är', 'Hur tungt något är'],
-  ['För att få bort partiklar', 'För att ta bort allt salt', 'För att göra vattnet sött']
+  ['Det delas i små partiklar som sprids i hela vattnet', 'Det sjunker och ligger kvar på botten', 'Det flyter ovanpå som en olja'],
+  ['Den sjunker och blir kvar på botten', 'Den löses upp som socker', 'Den försvinner helt'],
+  ['Oljan samlar sig i droppar ovanpå vattnet', 'Oljan löses upp i vattnet', 'Oljan sjunker till botten'],
+  ['Saltpartiklarna har spridit sig i hela vattnet', 'Saltet har sjunkit ännu djupare', 'Vattnet har dragit saltet till ytan'],
+  ['Varmt vatten', 'Iskallt vatten', 'Vatten med olja i'],
+  ['Rötterna tar upp det och det dras uppåt i stjälken', 'Löven suger vatten direkt ur luften', 'Vattnet hoppar mellan grenarna'],
+  ['De blir röda, för färgen följer med vattnet upp', 'De blir blå', 'Ingenting händer med dem'],
+  ['Mineraler och näring löses i vattnet och följer med upp', 'Vattnet värmer upp jorden', 'Vattnet gör rötterna tyngre'],
+  ['Det avdunstar från bladen', 'Det stannar kvar i stjälken för alltid', 'Det blir socker i bladen'],
+  ['Utan vatten tappar bladen spänsten och näringen slutar komma', 'Bladen har ätit upp sig själva', 'Rötterna fryser'],
+  ['Vatten, med näring och syre löst i sig', 'Socker', 'Luft'],
+  ['De renar blodet och bildar urin av vatten och avfall', 'De pumpar blodet runt kroppen', 'De fyller lungorna med luft'],
+  ['Njurarna sparar vatten, så avfallet blir mer koncentrerat', 'Kroppen färgar urinen med socker', 'Njurarna slutar arbeta'],
+  ['Den avdunstar från huden och kyler kroppen', 'Den värmer kroppen', 'Den stannar kvar och torkar aldrig'],
+  ['Ungefär 60 procent', 'Ungefär 5 procent', 'Ungefär 95 procent']
 ];
 
 const alla = [];
@@ -48,13 +48,14 @@ if (alla.length !== 15) fel.push(`antal uppgifter ${alla.length}, väntat 15`);
 
 /* fakta som appen påstår, kontrollerade mot kända värden */
 const text = alla.map((u) => u.bra + ' ' + u.fel2 + ' ' + u.svar.join(' ')).join(' ');
-if (!/silverklorid/.test(text)) fel.push('silverklorid som vit fällning saknas');
-if (!/kalkvatten grumligt/.test(text)) fel.push('koldioxidprovet med kalkvatten saknas');
-if (!/kromatografi/i.test(text)) fel.push('kromatografi saknas');
-if (!/ånga/.test(text) || !/kondenserar/.test(text)) fel.push('destillationens ånga och kondensering saknas');
-if (!/avdunstar/.test(text)) fel.push('indunstningens avdunstning saknas');
+if (!/diffusion/i.test(text)) fel.push('att partiklarna sprids genom diffusion saknas');
 if (!/olöst/.test(text)) fel.push('att sanden är olöst saknas');
-if (!/löst salt|Lösta salter|lösta salter/i.test(text)) fel.push('att lösta salter passerar filtret saknas');
+if (!/olja och vatten stöter bort varandra|Olja löses inte i vatten/i.test(text)) fel.push('att olja inte löses i vatten saknas');
+if (!/transpiration/i.test(text)) fel.push('transpirationen saknas');
+if (!/avdunstar/.test(text)) fel.push('avdunstningen saknas');
+if (!/njurarna/i.test(text) || !/urin/i.test(text)) fel.push('njurarna och urinen saknas');
+if (!/60 procent/.test(text)) fel.push('att en vuxen kropp är ungefär 60 procent vatten saknas');
+if (!/blodet är mest vatten|består mest av vatten/i.test(text)) fel.push('att blodet mest är vatten saknas');
 
 /* rösttäckning: varje mening appen säger ska ha en mp3-fil */
 const stemmer = JSON.parse(fs.readFileSync(path.join(__dirname, 'stemmer.json'), 'utf8'));
@@ -79,9 +80,9 @@ Object.values(ROST).forEach((id) => { if (!mp3.includes(id + '.mp3')) fel.push(`
 
 /* Lgr22-citatet ordagrant i index.html */
 const html = fs.readFileSync(path.join(__dirname, 'public/index.html'), 'utf8');
-const citat = 'Separations- och analysmetoder, till exempel filtrering, fällning, pH-mätning och identifikation av ämnen.';
+const citat = 'Vatten som lösningsmedel och transportör av ämnen, till exempel i mark, växter och människokroppen.';
 if (!html.includes(citat)) fel.push('Lgr22-citatet står inte ordagrant i index.html');
-if (!html.includes('KE.7-9.1.2')) fel.push('Lgr22-koden saknas i index.html');
+if (!html.includes('KE.7-9.1.3')) fel.push('Lgr22-koden saknas i index.html');
 if (!html.includes('kotten.js')) fel.push('kotten.js saknas');
 
 console.log(fel.length ? 'FEL:\n' + fel.join('\n') : `0 fel – ${alla.length} uppgifter, ${Object.keys(ROST).length} röster`);

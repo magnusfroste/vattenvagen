@@ -2,11 +2,11 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<title>Separationslabbet – filtrera, destillera och analysera, kemi åk 7–9</title>
+<title>Vattenvägen – vatten som lösningsmedel och transportör, kemi åk 7–9</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="skolappar:version" content="1">
-<meta name="skolappar:updated" content="2026-12-06">
-<meta name="description" content="Separera blandningar i kemi åk 7–9: filtrering, siktning, magnet, dekantering, indunstning och destillation, plus analys med fällning, kromatografi och pH-papper. Frågorna läses upp med förinspelad röst.">
+<meta name="skolappar:updated" content="2026-12-07">
+<meta name="description" content="Vatten som lösningsmedel och transportör i kemi åk 7–9: vad som löses i vatten, hur vattnet bär näring i mark och växter och hur blodet och njurarna transporterar ämnen i kroppen. Frågorna läses upp med förinspelad röst.">
 <meta name="theme-color" content="#FBF7EF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,23 +17,23 @@
 <div id="startskarm">
   <div class="startinre">
     <div id="startkotte" aria-hidden="true"></div>
-    <h1>Separationslabbet</h1>
-    <p class="starttext">Hur delar man på en blandning? Läs frågan, lyssna om du vill, och tryck på metoden som passar. Nivå 1 handlar om att välja rätt metod för sand, järnfilspån, grus, salt och olja. Nivå 2 handlar om vad som händer i filtret, i kokkärlet och på magneten. Nivå 3 handlar om analys: fällning, kromatografi, kalkvatten och pH-papper. Ett fel kostar inget: du får en ledtråd, och efter två försök lyser rätt svar.</p>
+    <h1>Vattenvägen</h1>
+    <p class="starttext">Vad löses i vatten, och vart tar ämnena vägen? Läs frågan, lyssna om du vill, och tryck på svaret som stämmer. Nivå 1 handlar om vad vatten löser: socker, salt, sand och olja. Nivå 2 handlar om vattnets väg i mark och växter. Nivå 3 handlar om vatten i kroppen: blodet, njurarna och svetten. Ett fel kostar inget: du får en ledtråd, och efter två försök lyser rätt svar.</p>
     <button id="spela" class="play" type="button">Spela</button>
     <p class="starttext liten">Åk 7–9, kemi. En runda tar ungefär fem minuter.</p>
     <div class="larare">
       <h2>För dig som är vuxen</h2>
-      <p><strong>Lgr22, kemi åk 7–9:</strong> ”Separations- och analysmetoder, till exempel filtrering, fällning, pH-mätning och identifikation av ämnen.” (KE.7-9.1.2)</p>
-      <p>Appen tränar separations- och analysmetoder i tre nivåer med fem uppgifter i varje: filtrering, siktning, magnet, dekantering, indunstning och destillation, och analys med fällning (silverklorid), kromatografi, kalkvattenprovet och pH-papper. Varje svar följs av en förklaring som skrivs och läses upp.</p>
+      <p><strong>Lgr22, kemi åk 7–9:</strong> ”Vatten som lösningsmedel och transportör av ämnen, till exempel i mark, växter och människokroppen.” (KE.7-9.1.3)</p>
+      <p>Appen tränar vatten som lösningsmedel och transportör i tre nivåer med fem uppgifter i varje: först vad som löses respektive inte löses i vatten och varför partiklarna sprids, sedan hur vatten tar upp mineraler ur marken och dras uppåt i växten och avdunstar från bladen, och sist hur blodet, njurarna och svetten transporterar ämnen i kroppen. Varje svar följs av en förklaring som skrivs och läses upp.</p>
       <p>Alla bilder ritas i koden – inga foton, inga figurer från andra. Frågorna läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Inga konton, ingen reklam, inga länkar ut och inga uppgifter om barn.</p>
-      <p class="rost">Röst: omni (Shipholms rösttjänst).</p>
+      <p class="rost">Röst: omni (Shipholms rösttjänst). Fakta: Naturvårdsverket, Livsmedelsverket och NE:s skolmaterial om vatten och växters vattentransport.</p>
     </div>
-    <p class="version">Version 1 · uppdaterad 2026-12-06</p>
+    <p class="version">Version 1 · uppdaterad 2026-12-07</p>
   </div>
 </div>
 
 <header id="hud" hidden>
-  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Välj metod</button>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Löses upp</button>
   <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
   <span id="prickar" aria-hidden="true"></span>
   <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
@@ -42,7 +42,7 @@
 <main id="spel" hidden>
   <p id="fragText" aria-live="polite"></p>
   <div id="scen">
-    <canvas id="duk" role="img" aria-label="Tecknad bild av en bägare med sand i vatten, tre verktyg och tre provrör"></canvas>
+    <canvas id="duk" role="img" aria-label="Tecknad bild: ett glas vatten, en växt med rötter och en kropp med blodkärl"></canvas>
     <div id="kotte" aria-hidden="true"></div>
   </div>
   <div id="svar"></div>

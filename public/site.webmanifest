@@ -1,7 +1,7 @@
 {
-  "name": "Separationslabbet – filtrera, destillera och analysera, kemi åk 7–9",
-  "short_name": "Separationslabbet",
-  "description": "Separera blandningar och analysera ämnen i kemi åk 7–9.",
+  "name": "Vattenvägen – vatten som lösningsmedel och transportör, kemi åk 7–9",
+  "short_name": "Vattenvägen",
+  "description": "Vatten som lösningsmedel och transportör i kemi åk 7–9: löslighet, växters vattentransport och vatten i kroppen.",
   "lang": "sv",
   "start_url": "./",
   "display": "standalone",

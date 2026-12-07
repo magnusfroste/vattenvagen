@@ -1,5 +1,5 @@
-/* app.js – Separationslabbet. Filtrering, destillation, indunstning och analys,
-   kemi åk 7–9 (Lgr22 KE.7-9.1.2). Allt ritas i kod, ingen bildfil och ingen
+/* app.js – Vattenvägen. Vatten som lösningsmedel och transportör,
+   kemi åk 7–9 (Lgr22 KE.7-9.1.3). Allt ritas i kod, ingen bildfil och ingen
    talsyntes – bara förinspelade mp3-filer via window.__rost. */
 (function () {
 'use strict';
@@ -60,9 +60,9 @@ function layout() {
 function rita(w, h) {
   ctx.clearRect(0, 0, w, h);
   const typ = D.nivaer[S.niva].scen;
-  if (typ === 'blandning') ritaBlandning(w, h);
-  else if (typ === 'verktyg') ritaVerktyg(w, h);
-  else ritaAnalys(w, h);
+  if (typ === 'glas') ritaGlas(w, h);
+  else if (typ === 'vaxt') ritaVaxt(w, h);
+  else ritaKropp(w, h);
 }
 
 function text(t, x, y, storlek, farg, justering) {
@@ -73,33 +73,36 @@ function text(t, x, y, storlek, farg, justering) {
   ctx.fillText(t, x, y);
 }
 
-/* Nivå 1: en bägare med sand i vatten – blandningen barnet ska dela på. */
-function ritaBlandning(w, h) {
-  const bw = Math.min(w * 0.26, 210), bh = Math.min(h * 0.52, 240);
-  const cx = w * 0.36, bas = h * 0.84, y = bas - bh;
+/* Nivå 1: ett glas vatten där en sockerbit löses upp, plus sand och olja. */
+function ritaGlas(w, h) {
+  const bw = Math.min(w * 0.24, 190), bh = Math.min(h * 0.50, 230);
+  const cx = w * 0.30, bas = h * 0.80, y = bas - bh;
   ctx.fillStyle = 'rgba(255,255,255,.55)';
   ctx.beginPath();
   ctx.moveTo(cx - bw / 2, y); ctx.lineTo(cx + bw / 2, y);
   ctx.lineTo(cx + bw * 0.42, bas); ctx.lineTo(cx - bw * 0.42, bas);
   ctx.closePath(); ctx.fill();
-  /* grumligt vatten */
-  ctx.fillStyle = '#C9B48A';
+  ctx.fillStyle = '#BFE0EE';
   ctx.beginPath();
-  ctx.moveTo(cx - bw * 0.47, y + bh * 0.22);
-  ctx.lineTo(cx + bw * 0.47, y + bh * 0.22);
-  ctx.lineTo(cx + bw * 0.42, bas - 4); ctx.lineTo(cx - bw * 0.42, bas - 4);
+  ctx.moveTo(cx - bw * 0.48, y + bh * 0.26);
+  ctx.lineTo(cx + bw * 0.48, y + bh * 0.26);
+  ctx.lineTo(cx + bw * 0.42, bas - 3); ctx.lineTo(cx - bw * 0.42, bas - 3);
   ctx.closePath(); ctx.fill();
-  /* sand som lagt sig på botten */
-  ctx.fillStyle = '#A98B55';
-  ctx.beginPath();
-  ctx.moveTo(cx - bw * 0.42, bas - 4);
-  ctx.quadraticCurveTo(cx, bas - bh * 0.34, cx + bw * 0.42, bas - 4);
-  ctx.closePath(); ctx.fill();
-  /* sandkorn som svävar */
-  ctx.fillStyle = '#8C6E3E';
-  [[-0.20, 0.38], [0.10, 0.30], [0.24, 0.46], [-0.05, 0.52], [0.16, 0.60]].forEach(function (p) {
+  /* sockerbit som håller på att lösas upp */
+  ctx.save();
+  ctx.translate(cx - bw * 0.10, y + bh * 0.60);
+  ctx.rotate(-0.18);
+  ctx.fillStyle = 'rgba(255,255,255,.95)';
+  ctx.beginPath(); ctx.roundRect(-bw * 0.15, -bw * 0.15, bw * 0.30, bw * 0.30, 5); ctx.fill();
+  ctx.strokeStyle = '#9FB6C2'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 5]);
+  ctx.beginPath(); ctx.roundRect(-bw * 0.15, -bw * 0.15, bw * 0.30, bw * 0.30, 5); ctx.stroke();
+  ctx.restore();
+  /* partiklar som sprids i vattnet */
+  ctx.fillStyle = '#FFFFFF';
+  [[-0.26, 0.40], [-0.04, 0.34], [0.20, 0.42], [-0.18, 0.52], [0.08, 0.56],
+   [0.28, 0.52], [-0.30, 0.66], [0.00, 0.70], [0.24, 0.68], [-0.12, 0.78], [0.14, 0.82]].forEach(function (p) {
     ctx.beginPath();
-    ctx.arc(cx + p[0] * bw, y + p[1] * bh, Math.max(2, bw * 0.014), 0, Math.PI * 2);
+    ctx.arc(cx + p[0] * bw, y + p[1] * bh, Math.max(2.4, bw * 0.017), 0, Math.PI * 2);
     ctx.fill();
   });
   ctx.strokeStyle = '#2C2A26'; ctx.lineWidth = 2.5;
@@ -107,171 +110,181 @@ function ritaBlandning(w, h) {
   ctx.moveTo(cx - bw / 2, y); ctx.lineTo(cx - bw * 0.42, bas);
   ctx.lineTo(cx + bw * 0.42, bas); ctx.lineTo(cx + bw / 2, y);
   ctx.stroke();
-  text('sand + vatten', cx, bas + 30, Math.min(w * 0.026, 21), '#2C2A26');
+  text('socker löses upp', cx, bas + 28, Math.min(w * 0.024, 19), '#2C2A26');
 
-  /* höger sida: de tre vägarna, som ikoner utan text */
-  const ix = w * 0.70, iy = h * 0.34;
-  /* tratt */
-  ctx.fillStyle = '#F4EBD8';
-  ctx.beginPath();
-  ctx.moveTo(ix - 34, iy - 40); ctx.lineTo(ix + 34, iy - 40);
-  ctx.lineTo(ix + 8, iy + 6); ctx.lineTo(ix - 8, iy + 6);
-  ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#2C2A26'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillRect(ix - 8, iy + 6, 16, 26);
-  ctx.strokeRect(ix - 8, iy + 6, 16, 26);
-  /* droppe under tratten */
-  ctx.fillStyle = '#7FB6CF';
-  ctx.beginPath();
-  ctx.moveTo(ix, iy + 44);
-  ctx.quadraticCurveTo(ix + 9, iy + 56, ix, iy + 62);
-  ctx.quadraticCurveTo(ix - 9, iy + 56, ix, iy + 44);
-  ctx.fill();
-  /* magnet till höger */
-  ctx.fillStyle = '#C0392B';
-  ctx.beginPath();
-  ctx.arc(ix + 54, iy + 10, 20, Math.PI, 0);
-  ctx.lineWidth = 13; ctx.strokeStyle = '#C0392B'; ctx.stroke();
-  ctx.fillStyle = '#2C2A26';
-  ctx.fillRect(ix + 34, iy + 10, 13, 18);
-  ctx.fillRect(ix + 61, iy + 10, 13, 18);
-  /* kokkärl under */
-  ctx.strokeStyle = '#2C2A26'; ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.moveTo(ix - 30, iy + 86); ctx.lineTo(ix - 24, iy + 126);
-  ctx.lineTo(ix + 24, iy + 126); ctx.lineTo(ix + 30, iy + 86);
-  ctx.stroke();
+  /* höger: sand som sjunker och olja som flyter */
+  const dx = w * 0.68, db = h * 0.72, dw = Math.min(w * 0.20, 150), dh = Math.min(h * 0.30, 130);
+  ctx.fillStyle = 'rgba(255,255,255,.5)';
+  ctx.beginPath(); ctx.roundRect(dx - dw / 2, db - dh, dw, dh, 10); ctx.fill();
+  ctx.strokeStyle = '#2C2A26'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.roundRect(dx - dw / 2, db - dh, dw, dh, 10); ctx.stroke();
   ctx.fillStyle = '#BFE0EE';
-  ctx.fillRect(ix - 26, iy + 104, 52, 20);
-  text('vilken metod?', ix + 6, iy + 158, Math.min(w * 0.024, 19), '#6B6558');
-  text('En blandning', w / 2, h * 0.10, Math.min(w * 0.030, 23), '#2C2A26');
+  ctx.beginPath(); ctx.roundRect(dx - dw / 2 + 3, db - dh * 0.55, dw - 6, dh * 0.55 - 3, 8); ctx.fill();
+  /* sand på botten */
+  ctx.fillStyle = '#A98B55';
+  ctx.beginPath();
+  ctx.moveTo(dx - dw / 2 + 3, db - 3);
+  ctx.quadraticCurveTo(dx, db - dh * 0.28, dx + dw / 2 - 3, db - 3);
+  ctx.closePath(); ctx.fill();
+  /* oljelager ovanpå */
+  ctx.fillStyle = '#E8C547';
+  ctx.beginPath(); ctx.roundRect(dx - dw / 2 + 6, db - dh * 0.62, dw - 12, dh * 0.07, 4); ctx.fill();
+  ctx.fillStyle = '#2C2A26';
+  ctx.font = '700 ' + Math.round(Math.min(w * 0.021, 17)) + 'px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('olja', dx, db - dh * 0.72);
+  ctx.fillText('sand', dx, db - dh * 0.10);
+  text('Vad löses i vatten?', w / 2, h * 0.12, Math.min(w * 0.030, 23), '#2C2A26');
 }
 
-/* Nivå 2: filtertratten, magneten och sikten – verktygen och vad de gör. */
-function ritaVerktyg(w, h) {
-  const bas = h * 0.72;
-  const mellan = w * 0.30;
-  const x0 = (w - 2 * mellan) / 2;
-
-  /* 1. filtertratt med papper och uppsamlad sand */
-  let x = x0;
-  ctx.fillStyle = '#FBF7EF';
-  ctx.beginPath();
-  ctx.moveTo(x - 46, bas - 150); ctx.lineTo(x + 46, bas - 150);
-  ctx.lineTo(x + 9, bas - 86); ctx.lineTo(x - 9, bas - 86);
-  ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#2C2A26'; ctx.lineWidth = 2.5; ctx.stroke();
-  ctx.fillStyle = '#FFFDF7';
-  ctx.beginPath();
-  ctx.moveTo(x - 40, bas - 148); ctx.lineTo(x + 40, bas - 148);
-  ctx.lineTo(x + 7, bas - 92); ctx.lineTo(x - 7, bas - 92);
-  ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#B9B0A0'; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = '#A98B55';
-  ctx.beginPath();
-  ctx.moveTo(x - 30, bas - 142); ctx.lineTo(x + 30, bas - 142);
-  ctx.lineTo(x + 4, bas - 116); ctx.lineTo(x - 4, bas - 116);
-  ctx.closePath(); ctx.fill();
-  ctx.fillRect(x - 8, bas - 86, 16, 26);
-  ctx.strokeStyle = '#2C2A26'; ctx.lineWidth = 2; ctx.strokeRect(x - 8, bas - 86, 16, 26);
-  ctx.fillStyle = '#BFE0EE';
-  ctx.fillRect(x - 30, bas - 46, 60, 34);
-  ctx.strokeRect(x - 30, bas - 46, 60, 34);
-  text('filtrering', x, bas + 20, Math.min(w * 0.026, 21), '#2C2A26');
-
-  /* 2. magnet med järnfilspån */
-  x = x0 + mellan;
-  ctx.strokeStyle = '#C0392B'; ctx.lineWidth = 16; ctx.lineCap = 'butt';
-  ctx.beginPath(); ctx.arc(x, bas - 112, 26, Math.PI, 0); ctx.stroke();
-  ctx.fillStyle = '#C0392B';
-  ctx.fillRect(x - 34, bas - 112, 16, 30);
-  ctx.fillRect(x + 18, bas - 112, 16, 30);
-  ctx.fillStyle = '#5A5A5A';
-  [[-24, 22], [-8, 30], [8, 20], [22, 32], [-16, 40], [2, 44], [18, 46]].forEach(function (p) {
-    ctx.save();
-    ctx.translate(x + p[0], bas - 112 + 30 + p[1] * 0.3);
-    ctx.rotate(p[0] * 0.1);
-    ctx.fillRect(-5, -2, 10, 4);
-    ctx.restore();
-  });
-  ctx.fillStyle = '#A98B55';
-  ctx.beginPath();
-  ctx.moveTo(x - 46, bas); ctx.quadraticCurveTo(x, bas - 34, x + 46, bas);
-  ctx.closePath(); ctx.fill();
-  text('magnet', x, bas + 20, Math.min(w * 0.026, 21), '#2C2A26');
-
-  /* 3. sikt med grus kvar och sand under */
-  x = x0 + 2 * mellan;
-  ctx.strokeStyle = '#2C2A26'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.arc(x, bas - 100, 46, Math.PI, 0); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x - 46, bas - 100); ctx.lineTo(x + 46, bas - 100); ctx.stroke();
-  ctx.strokeStyle = '#8A8377'; ctx.lineWidth = 1.2;
-  for (let k = -3; k <= 3; k += 1) {
+/* Nivå 2: växt med rötter i mark, färgat vatten som stiger och avdunstar. */
+function ritaVaxt(w, h) {
+  const markY = h * 0.74, cx = w * 0.38;
+  /* mark */
+  ctx.fillStyle = '#C8A97E';
+  ctx.fillRect(0, markY, w, h - markY);
+  ctx.fillStyle = '#8C6E4A';
+  ctx.fillRect(0, markY, w, 4);
+  /* rötter */
+  ctx.strokeStyle = '#8A5A33'; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+  [[-40, 34], [-14, 46], [16, 40], [44, 30]].forEach(function (r) {
     ctx.beginPath();
-    ctx.moveTo(x + k * 12, bas - 100);
-    ctx.lineTo(x + k * 12, bas - 82);
+    ctx.moveTo(cx, markY);
+    ctx.quadraticCurveTo(cx + r[0] * 0.5, markY + r[1] * 0.6, cx + r[0], markY + r[1]);
+    ctx.stroke();
+  });
+  /* stjälk med färgat vatten */
+  ctx.strokeStyle = '#7FB069'; ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.moveTo(cx, markY + 4); ctx.lineTo(cx, h * 0.26); ctx.stroke();
+  ctx.strokeStyle = '#D25555'; ctx.lineWidth = 3.4;
+  ctx.beginPath(); ctx.moveTo(cx, markY - 6); ctx.lineTo(cx, h * 0.30); ctx.stroke();
+  /* löv */
+  [[-1, h * 0.44, h * 0.12], [1, h * 0.36, h * 0.13], [-1, h * 0.30, h * 0.10]].forEach(function (l) {
+    ctx.fillStyle = '#7FB069';
+    ctx.beginPath();
+    ctx.ellipse(cx + l[0] * w * 0.075, l[1], w * 0.085, l[2], l[0] * 0.35, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  /* pilar uppåt i stjälken */
+  ctx.strokeStyle = '#D25555'; ctx.lineWidth = 2.6;
+  for (let k = 0; k < 3; k += 1) {
+    const yy = h * 0.66 - k * h * 0.12;
+    ctx.beginPath();
+    ctx.moveTo(cx + w * 0.035, yy); ctx.lineTo(cx + w * 0.035, yy - h * 0.05);
+    ctx.lineTo(cx + w * 0.022, yy - h * 0.035); ctx.moveTo(cx + w * 0.035, yy - h * 0.05);
+    ctx.lineTo(cx + w * 0.048, yy - h * 0.035);
     ctx.stroke();
   }
-  ctx.fillStyle = '#7A6A4F';
-  [[-22, -6], [-4, -10], [16, -4], [30, -12], [4, -18]].forEach(function (p) {
-    ctx.beginPath(); ctx.arc(x + p[0], bas - 100 + p[1], 6, 0, Math.PI * 2); ctx.fill();
+  /* avdunstande droppar ovanför bladen */
+  ctx.fillStyle = '#9CC8DE';
+  [[0.0, -0.06], [0.03, -0.11], [-0.03, -0.14]].forEach(function (p) {
+    const x = cx + p[0] * w, y = h * 0.22 + p[1] * h;
+    ctx.beginPath();
+    ctx.moveTo(x, y - 9);
+    ctx.quadraticCurveTo(x + 7, y + 2, x, y + 7);
+    ctx.quadraticCurveTo(x - 7, y + 2, x, y - 9);
+    ctx.fill();
   });
-  ctx.fillStyle = '#D8C49A';
-  ctx.beginPath();
-  ctx.moveTo(x - 34, bas); ctx.quadraticCurveTo(x, bas - 26, x + 34, bas);
-  ctx.closePath(); ctx.fill();
-  text('siktning', x, bas + 20, Math.min(w * 0.026, 21), '#2C2A26');
+  text('vatten avdunstar', cx + w * 0.02, h * 0.14, Math.min(w * 0.022, 18), '#6B6558');
+  text('rötter tar upp vatten och mineraler', cx, h * 0.90, Math.min(w * 0.024, 19), '#3B3227');
 
-  text('Tre verktyg, tre sätt att skilja', w / 2, h * 0.12, Math.min(w * 0.028, 21), '#2C2A26');
+  /* höger: glas med rött vatten och vit blomma som färgas */
+  const gx = w * 0.76, gb = h * 0.80, gw = Math.min(w * 0.13, 92), gh = Math.min(h * 0.24, 110);
+  ctx.fillStyle = 'rgba(255,255,255,.55)';
+  ctx.beginPath();
+  ctx.moveTo(gx - gw / 2, gb - gh); ctx.lineTo(gx + gw / 2, gb - gh);
+  ctx.lineTo(gx + gw * 0.40, gb); ctx.lineTo(gx - gw * 0.40, gb);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#E9A6A6';
+  ctx.beginPath();
+  ctx.moveTo(gx - gw * 0.46, gb - gh * 0.55); ctx.lineTo(gx + gw * 0.46, gb - gh * 0.55);
+  ctx.lineTo(gx + gw * 0.40, gb - 2); ctx.lineTo(gx - gw * 0.40, gb - 2);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#2C2A26'; ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(gx - gw / 2, gb - gh); ctx.lineTo(gx - gw * 0.40, gb);
+  ctx.lineTo(gx + gw * 0.40, gb); ctx.lineTo(gx + gw / 2, gb - gh);
+  ctx.stroke();
+  /* stjälk och blomma */
+  ctx.strokeStyle = '#7FB069'; ctx.lineWidth = 3.4;
+  ctx.beginPath(); ctx.moveTo(gx, gb - gh); ctx.lineTo(gx, gb - gh - h * 0.14); ctx.stroke();
+  for (let k = 0; k < 5; k += 1) {
+    const a = (k / 5) * Math.PI * 2 - Math.PI / 2;
+    ctx.fillStyle = k === 0 ? '#E9A6A6' : '#F6E7E7';
+    ctx.beginPath();
+    ctx.ellipse(gx + Math.cos(a) * 12, gb - gh - h * 0.14 + Math.sin(a) * 12, 10, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.fillStyle = '#E8C547';
+  ctx.beginPath(); ctx.arc(gx, gb - gh - h * 0.14, 5, 0, Math.PI * 2); ctx.fill();
+  text('färgen följer med upp', gx, gb + 26, Math.min(w * 0.021, 17), '#2C2A26');
 }
 
-/* Nivå 3: tre provrör – vit fällning, klart filtrat och en kromatografiremsa. */
-function ritaAnalys(w, h) {
-  const bas = h * 0.76;
-  const mellan = w * 0.24;
-  const x0 = (w - 2 * mellan) / 2;
-  function ror(x, farg, grumlig) {
-    const rw = Math.min(w * 0.07, 46), rh = Math.min(h * 0.44, 190);
-    ctx.fillStyle = 'rgba(255,255,255,.6)';
+/* Nivå 3: kroppen – hjärta, blodkärl, njurar och svett. */
+function ritaKropp(w, h) {
+  const cx = w * 0.34, top = h * 0.18, hh = Math.min(h * 0.62, 300);
+  /* kropp */
+  ctx.fillStyle = '#F3D9C6';
+  ctx.beginPath(); ctx.arc(cx, top + hh * 0.10, hh * 0.10, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(cx - hh * 0.15, top + hh * 0.22);
+  ctx.quadraticCurveTo(cx - hh * 0.24, top + hh * 0.55, cx - hh * 0.17, top + hh * 0.92);
+  ctx.lineTo(cx + hh * 0.17, top + hh * 0.92);
+  ctx.quadraticCurveTo(cx + hh * 0.24, top + hh * 0.55, cx + hh * 0.15, top + hh * 0.22);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#D8B49B'; ctx.lineWidth = 2; ctx.stroke();
+  /* blodkärl */
+  ctx.strokeStyle = '#C0392B'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx - hh * 0.12, top + hh * 0.30);
+  ctx.quadraticCurveTo(cx, top + hh * 0.40, cx + hh * 0.12, top + hh * 0.34);
+  ctx.moveTo(cx, top + hh * 0.40);
+  ctx.quadraticCurveTo(cx - hh * 0.05, top + hh * 0.62, cx - hh * 0.10, top + hh * 0.84);
+  ctx.moveTo(cx, top + hh * 0.42);
+  ctx.quadraticCurveTo(cx + hh * 0.08, top + hh * 0.64, cx + hh * 0.11, top + hh * 0.84);
+  ctx.stroke();
+  /* hjärta */
+  ctx.fillStyle = '#C0392B';
+  const hx = cx, hy = top + hh * 0.34, hs = hh * 0.055;
+  ctx.beginPath();
+  ctx.moveTo(hx, hy + hs);
+  ctx.bezierCurveTo(hx - hs * 1.8, hy - hs * 0.3, hx - hs * 0.8, hy - hs * 1.5, hx, hy - hs * 0.5);
+  ctx.bezierCurveTo(hx + hs * 0.8, hy - hs * 1.5, hx + hs * 1.8, hy - hs * 0.3, hx, hy + hs);
+  ctx.fill();
+  /* njurar */
+  ctx.fillStyle = '#A34A3F';
+  [[-1, 0.62], [1, 0.62]].forEach(function (k) {
     ctx.beginPath();
-    ctx.roundRect(x - rw / 2, bas - rh, rw, rh, rw / 2);
-    ctx.fill();
-    ctx.strokeStyle = '#2C2A26'; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.fillStyle = farg;
-    ctx.beginPath();
-    ctx.roundRect(x - rw / 2 + 4, bas - rh * 0.62, rw - 8, rh * 0.62 - 8, (rw - 8) / 2);
-    ctx.fill();
-    if (grumlig) {
-      ctx.fillStyle = '#FFFFFF';
-      for (let k = 0; k < 9; k += 1) {
-        ctx.beginPath();
-        ctx.arc(x - rw * 0.25 + (k % 3) * rw * 0.22, bas - rh * 0.42 + Math.floor(k / 3) * 14,
-          rw * 0.10, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-  }
-  ror(x0, '#D9D2C2', true);
-  text('vit fällning', x0, bas + 26, Math.min(w * 0.024, 19), '#2C2A26');
-  ror(x0 + mellan, '#BFE0EE', false);
-  text('klart filtrat', x0 + mellan, bas + 26, Math.min(w * 0.024, 19), '#2C2A26');
-
-  /* kromatografiremsa med färgband */
-  const x = x0 + 2 * mellan, rw = Math.min(w * 0.10, 66), rh = Math.min(h * 0.52, 220);
-  ctx.fillStyle = '#FFFDF7';
-  ctx.fillRect(x - rw / 2, bas - rh, rw, rh);
-  ctx.strokeStyle = '#2C2A26'; ctx.lineWidth = 2; ctx.strokeRect(x - rw / 2, bas - rh, rw, rh);
-  const band = [['#C0392B', 0.18], ['#E67E22', 0.34], ['#2E86AB', 0.52], ['#7FB069', 0.70]];
-  band.forEach(function (b) {
-    ctx.fillStyle = b[0];
-    ctx.beginPath();
-    ctx.ellipse(x, bas - rh + rh * b[1], rw * 0.34, rh * 0.045, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + k[0] * hh * 0.075, top + hh * k[1], hh * 0.042, hh * 0.065, k[0] * 0.3, 0, Math.PI * 2);
     ctx.fill();
   });
-  ctx.fillStyle = '#BFE0EE';
-  ctx.fillRect(x - rw / 2, bas - rh * 0.10, rw, rh * 0.10);
-  text('kromatografi', x, bas + 26, Math.min(w * 0.024, 19), '#2C2A26');
-  text('Vad säger provet?', w / 2, h * 0.12, Math.min(w * 0.030, 23), '#2C2A26');
+  text('njurar', cx, top + hh * 0.74, Math.min(w * 0.020, 16), '#5C3A20');
+  /* svettdroppar */
+  ctx.fillStyle = '#7FB6CF';
+  [[-0.20, 0.04], [-0.26, 0.12], [0.20, 0.06]].forEach(function (p) {
+    const x = cx + p[0] * hh, y = top + p[1] * hh;
+    ctx.beginPath();
+    ctx.moveTo(x, y - 8);
+    ctx.quadraticCurveTo(x + 6, y + 2, x, y + 6);
+    ctx.quadraticCurveTo(x - 6, y + 2, x, y - 8);
+    ctx.fill();
+  });
+  text('svett kyler', cx, top + hh * 0.02, Math.min(w * 0.020, 16), '#4A6B7C');
+
+  /* höger: blodåder med syre och näring som färdas */
+  const vx = w * 0.72, vy = h * 0.42, vh = Math.min(h * 0.44, 210);
+  ctx.strokeStyle = '#C0392B'; ctx.lineWidth = 26; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(vx - w * 0.06, vy + vh * 0.5);
+  ctx.bezierCurveTo(vx - w * 0.10, vy, vx + w * 0.10, vy + vh * 0.2, vx + w * 0.06, vy - vh * 0.5);
+  ctx.stroke();
+  ctx.fillStyle = '#FFF3D6';
+  [[-0.04, 0.36], [0.0, 0.14], [0.035, -0.10], [-0.02, -0.34]].forEach(function (p) {
+    ctx.beginPath();
+    ctx.arc(vx + p[0] * w, vy + p[1] * vh, 6, 0, Math.PI * 2); ctx.fill();
+  });
+  text('blodet bär syre och näring', vx, vy + vh * 0.5 + 30, Math.min(w * 0.021, 17), '#2C2A26');
+  text('Vad gör vattnet i kroppen?', w / 2, h * 0.09, Math.min(w * 0.028, 22), '#2C2A26');
 }
 
 /* ---------- spel ---------- */
